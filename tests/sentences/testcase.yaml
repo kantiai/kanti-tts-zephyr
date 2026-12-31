@@ -1,5 +1,5 @@
 common:
-  tags: audio tts speech
+  tags: [audio, tts, speech]
   timeout: 900
 tests:
   kanti.sentences:
