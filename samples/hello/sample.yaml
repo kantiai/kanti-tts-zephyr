@@ -1,0 +1,21 @@
+sample:
+  name: Kanti hello
+  description: Turn a line of text into speech on the device
+common:
+  tags: audio tts speech
+  harness: console
+  harness_config:
+    type: one_line
+    regex: ["Kanti made [1-9][0-9]+ samples at 24000 Hz"]
+tests:
+  kanti.hello:
+    platform_allow: [native_sim/native/64, mps2/an385]
+    integration_platforms: [native_sim/native/64]
+    timeout: 300
+  kanti.hello.boards:
+    build_only: true
+    platform_allow:
+      - nucleo_h743zi
+      - rpi_pico2/rp2350a/m33
+      - nrf5340dk/nrf5340/cpuapp
+      - mimxrt1060_evk/mimxrt1062/qspi

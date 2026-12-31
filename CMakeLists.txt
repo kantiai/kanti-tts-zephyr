@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+if(CONFIG_KANTI_TTS)
+  zephyr_library_named(kanti_tts)
+  zephyr_library_sources(src/kanti.c src/voice.c src/engine/g2p.c)
+  zephyr_library_sources_ifdef(CONFIG_RISCV src/rv.S)
+  zephyr_include_directories(src)
+  zephyr_library_compile_options(-O2 -fno-fast-math -ffp-contract=off -fwrapv -fno-strict-aliasing)
+  zephyr_library_compile_definitions(KT_WEIGHTS="kt_weights.h")
+  zephyr_library_compile_definitions_ifdef(CONFIG_KANTI_TTS_COMPACT KANTI_COMPACT=1)
+endif()

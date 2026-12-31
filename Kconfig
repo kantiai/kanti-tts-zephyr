@@ -1,0 +1,16 @@
+config KANTI_TTS
+	bool "Kanti text to speech"
+	help
+	  A small English voice that runs on the device. It turns text into
+	  24 kHz 16-bit mono sound, block by block, without a network.
+
+if KANTI_TTS
+
+config KANTI_TTS_COMPACT
+	bool "Use less RAM"
+	default y if SOC_SERIES_ESP32C3
+	help
+	  Use the smaller working memory made for the ESP32-C3. The program
+	  itself gets larger.
+
+endif

@@ -1,0 +1,10 @@
+common:
+  tags: audio tts speech
+  timeout: 900
+tests:
+  kanti.sentences:
+    platform_allow: [native_sim/native/64, mps2/an385]
+    integration_platforms: [native_sim/native/64]
+  kanti.sentences.compact:
+    platform_allow: [native_sim/native/64]
+    extra_configs: [CONFIG_KANTI_TTS_COMPACT=y]

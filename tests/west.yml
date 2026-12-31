@@ -1,0 +1,10 @@
+# The Zephyr workspace that the tests use
+manifest:
+  projects:
+    - name: zephyr
+      url: https://github.com/zephyrproject-rtos/zephyr
+      revision: v4.5.1
+      import:
+        name-allowlist: [cmsis, cmsis_6, hal_stm32, hal_rpi_pico, hal_nordic, hal_nxp]
+  self:
+    path: kanti-tts/tests

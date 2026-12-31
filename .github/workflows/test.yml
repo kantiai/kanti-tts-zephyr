@@ -1,0 +1,23 @@
+name: Test
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  zephyr:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: ws/kanti-tts}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: zephyrproject-rtos/action-zephyr-setup@v1.0.17
+        with:
+          base-path: ws
+          app-path: kanti-tts/tests
+          toolchains: arm-zephyr-eabi:x86_64-zephyr-elf
+      - name: 50 sentences and the sample
+        working-directory: ws
+        run: west twister -T kanti-tts -x=ZEPHYR_EXTRA_MODULES="$PWD/kanti-tts" --inline-logs -v --platform native_sim/native/64 --platform mps2/an385
+      - name: Build for real boards
+        if: always()
+        working-directory: ws
+        run: west twister -T kanti-tts/samples -x=ZEPHYR_EXTRA_MODULES="$PWD/kanti-tts" --inline-logs -v --build-only --no-clean -O out-boards --platform nucleo_h743zi --platform rpi_pico2/rp2350a/m33 --platform nrf5340dk/nrf5340/cpuapp --platform mimxrt1060_evk/mimxrt1062/qspi

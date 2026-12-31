@@ -1,0 +1,4 @@
+name: kanti-tts
+build:
+  cmake: .
+  kconfig: Kconfig
