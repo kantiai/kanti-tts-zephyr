@@ -20,4 +20,4 @@ jobs:
       - name: Build for real boards
         if: always()
         working-directory: ws
-        run: west twister -T kanti-tts/samples -x=ZEPHYR_EXTRA_MODULES="$PWD/kanti-tts" --inline-logs -v --build-only --no-clean -O out-boards --platform nucleo_h743zi --platform rpi_pico2/rp2350a/m33 --platform nrf5340dk/nrf5340/cpuapp --platform mimxrt1060_evk/mimxrt1062/qspi
+        run: west twister -T kanti-tts/samples -x=ZEPHYR_EXTRA_MODULES="$PWD/kanti-tts" --inline-logs -v --build-only --no-clean -O out-boards --platform nucleo_h743zi --platform rpi_pico2/rp2350a/m33_0 --platform nrf5340dk/nrf5340/cpuapp --platform mimxrt1060_evk/mimxrt1062/qspi

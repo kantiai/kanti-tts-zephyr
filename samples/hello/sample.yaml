@@ -16,6 +16,6 @@ tests:
     build_only: true
     platform_allow:
       - nucleo_h743zi
-      - rpi_pico2/rp2350a/m33
+      - rpi_pico2/rp2350a/m33_0
       - nrf5340dk/nrf5340/cpuapp
       - mimxrt1060_evk/mimxrt1062/qspi
