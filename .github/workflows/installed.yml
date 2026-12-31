@@ -1,0 +1,37 @@
+name: Installed
+on:
+  workflow_dispatch:
+  release: {types: [published]}
+permissions: {contents: read}
+jobs:
+  west:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: A new project that uses the module as the README says
+        run: |
+          mkdir -p ws/app/src && cd ws/app
+          cat > west.yml <<'Y'
+          manifest:
+            projects:
+              - name: zephyr
+                url: https://github.com/zephyrproject-rtos/zephyr
+                revision: v4.5.1
+                import:
+                  name-allowlist: [cmsis_6]
+              - name: kanti-tts
+                url: https://github.com/kantiai/kanti-tts-zephyr
+                revision: v1.0.1
+                path: modules/lib/kanti-tts
+          Y
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: zephyrproject-rtos/action-zephyr-setup@v1.0.17
+        with:
+          base-path: ws
+          app-path: app
+          toolchains: x86_64-zephyr-elf
+      - working-directory: ws
+        run: |
+          west build -b native_sim/native/64 modules/lib/kanti-tts/samples/hello
+          timeout 60 ./build/zephyr/zephyr.exe -stop_at=30 | tee out.txt || true
+          grep -E 'Kanti made [1-9][0-9]+ samples' out.txt

@@ -21,3 +21,8 @@ jobs:
         if: always()
         working-directory: ws
         run: west twister -T kanti-tts/samples -x=ZEPHYR_EXTRA_MODULES="$PWD/kanti-tts" --inline-logs -v --build-only --no-clean -O out-boards --platform nucleo_h743zi --platform rpi_pico2/rp2350a/m33_0 --platform nrf5340dk/nrf5340/cpuapp --platform mimxrt1060_evk/mimxrt1062/qspi
+      - name: Sizes
+        if: always()
+        working-directory: ws
+        run: |
+          for e in $(find out-boards -name zephyr.elf); do echo "$e"; zephyr-sdk/*/arm-zephyr-eabi/bin/arm-zephyr-eabi-size "$e" || $(find zephyr-sdk -name arm-zephyr-eabi-size | head -1) "$e"; done
