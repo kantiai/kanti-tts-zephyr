@@ -1,4 +1,4 @@
-# The Zephyr workspace that the tests use
+# A Zephyr workspace for the tests and the sample
 manifest:
   projects:
     - name: zephyr
@@ -7,4 +7,4 @@ manifest:
       import:
         name-allowlist: [cmsis, cmsis_6, hal_stm32, hal_rpi_pico, hal_nordic, hal_nxp]
   self:
-    path: kanti-tts/tests
+    path: kanti-tts
