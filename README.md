@@ -46,13 +46,22 @@ Or build the sample: `west build -b nucleo_h743zi modules/lib/kanti-tts/samples/
 
 ## What it needs
 
-The sizes for each board are in the [test run](https://github.com/kantiai/kanti-tts-zephyr/actions).
+The whole sample program, with Zephyr, the engine and the voice:
+
+| Board | Flash | RAM |
+|---|---|---|
+| Raspberry Pi Pico 2 | 321 KB | 281 KB |
+| ST NUCLEO-H743ZI | 324 KB | 298 KB |
+| Nordic nRF5340 DK | 326 KB | 281 KB |
+| NXP i.MX RT1060-EVK | 338 KB | 281 KB |
+
+These four are built by GitHub and were not run on a real board yet. If one fails for you, please [open an issue](https://github.com/kantiai/kanti-tts-zephyr/issues).
 
 Set `CONFIG_KANTI_TTS_COMPACT=y` to use less RAM and more flash. Call it from a thread with a 12 KB stack. Only one sentence can be made at a time: a second call gets `KANTI_BUSY`.
 
 ## Test
 
-The test speaks 50 sentences and compares every sample.
+The test speaks 50 sentences and compares every sample. It passes on a PC (`native_sim`) and on an Arm Cortex-M3 that QEMU emulates (`mps2/an385`), with Zephyr 4.5.
 
 ```sh
 west twister -T modules/lib/kanti-tts --platform native_sim/native/64
