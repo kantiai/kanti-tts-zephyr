@@ -20,7 +20,7 @@ jobs:
                   name-allowlist: [cmsis_6]
               - name: kanti-tts
                 url: https://github.com/kantiai/kanti-tts-zephyr
-                revision: v1.0.1
+                revision: v1.0.2
                 path: modules/lib/kanti-tts
           Y
       - uses: actions/setup-python@v5

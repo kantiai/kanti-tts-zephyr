@@ -64,6 +64,17 @@ int kanti_prepare_workspace(void) {
 #include <stdint.h>
 static const uint8_t kt_ram[237936] __attribute__((section(".progmem.kanti")));
 #endif
+/* Faster kernels with the same samples. Each one switches itself off on a
+ * chip that does not have the instructions. */
+#ifndef KT_CHIP_FAST
+#define KT_CHIP_FAST
+#endif
+#ifndef KT_ARM_DSP
+#define KT_ARM_DSP
+#endif
+#ifndef KT_RV32_FAST
+#define KT_RV32_FAST
+#endif
 #define KT_TABLES "kt_tables.h"
 #include "engine/kt.c.inc"
 #endif

@@ -26,6 +26,10 @@ kanti_result kanti_stream(const char *text, uint32_t seed, kanti_sink sink, void
         return (kanti_result){KANTI_NO_SPACE, 0};
     }
 #endif
+#if defined(KT_DUAL) && !defined(KANTI_SMALL)
+    extern void kanti_dual_prepare(void);
+    kanti_dual_prepare();
+#endif
     kt_init();
     /* kt_say splits phonemes internally. Bound its 1024-ID input even for
        paragraphs of numbers, which can expand into many spoken words. */
