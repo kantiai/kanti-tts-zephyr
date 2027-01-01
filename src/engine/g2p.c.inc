@@ -29,6 +29,12 @@
 #else
   #define G2P_NOINLINE
 #endif
+/* Small helpers that the chip build keeps as one copy each. The same code, 345 bytes less flash on an ESP32-S3. */
+#ifdef KT_CHIP
+  #define G2P_ONCE G2P_NOINLINE
+#else
+  #define G2P_ONCE
+#endif
 
 /* -------------------------------------------------------------------------
  * Compact PROGMEM Helper Tables (UTF-8 vocab, letter names, number words)
@@ -134,7 +140,7 @@ static G2P_NOINLINE char word_letter2(const char *p) {
     return 0;
 }
 #endif
-static int combining_mark(const char *p) {
+static G2P_ONCE int combining_mark(const char *p) {
     /* U+0300..U+036F, as in i followed by a combining diaeresis. */
     uint8_t c = (uint8_t)*p;
     if (c != 0xcc && c != 0xcd) return 0;
@@ -149,10 +155,10 @@ static G2P_TEXT const char *after_letter(const char *p) {
     while (combining_mark(p)) p += 2;
     return p;
 }
-static int is_upper(char c) {
+static G2P_ONCE int is_upper(char c) {
     return (c >= 'A' && c <= 'Z');
 }
-static G2P_TEXT int is_digit(char c) {
+static G2P_ONCE int is_digit(char c) {
     return (c >= '0' && c <= '9');
 }
 static G2P_TEXT char to_lower(char c) {
@@ -303,7 +309,7 @@ static G2P_NOINLINE int append_past_ed(uint8_t *buf, int len, int cap) {
   #pragma GCC push_options
   #pragma GCC optimize ("Os")
 #endif
-static G2P_TEXT void lts_push(uint8_t *out, int *olen, int cap, uint8_t p) {
+static G2P_ONCE void lts_push(uint8_t *out, int *olen, int cap, uint8_t p) {
     if (*olen < cap) out[(*olen)++] = p;
 }
 
@@ -529,6 +535,9 @@ static G2P_NOINLINE int handle_abbreviation(g2p_out_t *o, const char *raw, int r
     }
 
     if (raw_len > 4 && raw[raw_len - 2] == '\'' && raw[raw_len - 1] == 's' && is_upper(raw[raw_len - 3])) {     /* the NBA's */
+#ifdef KT_CHIP
+        ((char *)raw)[raw_len - 2] = 0;                                   /* the caller's own buffer; the lists compare whole words */
+#endif
         if (!handle_abbreviation(o, raw, raw_len - 2, 0, after_ptr)) return 0;
         o->len = append_plural_s(o->buf, o->len, o->cap); return 1;
     }
@@ -616,7 +625,12 @@ G2P_TEXT int esp_g2p_text_to_ids(const char *text,
         }
 
         /* Symbols with spoken words (& + @ %) and clause punctuation (, . ! ? : ;) */
-        if (cx_in("&+@%", *p)) { cx_say(&out, CX_ADDR_SYM, p++, 1, 0); continue; }
+#ifdef KT_CHIP
+        if (cx_in("&+@%=", *p))
+#else
+        if (cx_in("&+@%", *p))
+#endif
+            { cx_say(&out, CX_ADDR_SYM, p++, 1, 0); continue; }
         {
             static const char PCH[7] ESP_G2P_PROGMEM = ",.!?:;";
             static const uint8_t PID[6] ESP_G2P_PROGMEM = { ESP_PH_COMMA, ESP_PH_DOT, ESP_PH_EXCL, ESP_PH_QUEST, ESP_PH_COLON, ESP_PH_SEMI };
@@ -689,6 +703,9 @@ G2P_TEXT int esp_g2p_text_to_ids(const char *text,
 
             /* Ordinal suffix: 1st, 2nd, 3rd, 4th, 21st, etc. */
             int ordinal = 0;
+#ifdef KT_CHIP
+            if (cx_find("As\x81" "nd rd \x8b.", p, 1) && !is_alpha(p[2])) { ordinal = 1; p += 2; }
+#else
             if (is_alpha(p[0]) && is_alpha(p[1]) && !is_alpha(p[2])) {
                 char a = to_lower(p[0]), b = to_lower(p[1]);
                 if ((a == 's' && b == 't') || (a == 'n' && b == 'd') ||
@@ -697,6 +714,7 @@ G2P_TEXT int esp_g2p_text_to_ids(const char *text,
                     p += 2;
                 }
             }
+#endif
 
             /* 4-digit year heuristic (1900..2099 when not ordinal and not followed by %) */
             if (!ordinal && dlen == 4 && *p != '%') {

@@ -4,7 +4,7 @@
 /* Kanti Tiny voice engine 2 (24 kHz, text to PCM), pure C99, no malloc. Build with -DKT_WEIGHTS='"kt_weights.h"' -ffp-contract=off.
  * -DKT_PIE : ESP32-S3 vector unit.  -DKT_PIE_P4 : ESP32-P4 and ESP32-S31 vector unit.  -DKT_DUAL : sound synthesis runs as jobs on a second core; the platform supplies kt_fork / kt_join.
  * Opt-in microcontroller speed flags (off by default): -DKT_CHIP_FAST (zero extra RAM), -DKT_HOT_SRAM=1 (keep hottest decoder weights in internal SRAM, +39,360 B RAM; =2 for +78,720 B), -DKT_ARM_DSP (Cortex-M7/M33 SMLAD), -DKT_RV32_FAST (32-bit RISC-V), -DKT_PSRAM_UNPACK (ESP32-P4 with >=256 KB L2; never on ESP32-S3). */
-#define KT_VERSION "1.0.2"
+#define KT_VERSION "1.0.3"
 #ifndef KT_MAX_TOK
 #define KT_MAX_TOK 256          /* phonemes per piece; longer text is split at punctuation or a space */
 #endif

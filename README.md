@@ -15,7 +15,7 @@ manifest:
   projects:
     - name: kanti-tts
       url: https://github.com/kantiai/kanti-tts-zephyr
-      revision: v1.0.2
+      revision: v1.0.3
       path: modules/lib/kanti-tts
 ```
 
@@ -46,7 +46,7 @@ Or build the sample: `west build -b nucleo_h743zi modules/lib/kanti-tts/samples/
 
 ## What it needs
 
-The whole sample program, with Zephyr, the engine and the voice, measured with version 1.0.1. Version 1.0.2 needs 14 KB less RAM:
+The whole sample program, with Zephyr, the engine and the voice, measured with version 1.0.1. Version 1.0.3 needs 14 KB less RAM:
 
 | Board | Flash | RAM |
 |---|---|---|

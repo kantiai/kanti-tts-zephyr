@@ -63,7 +63,7 @@ static int cx_score(int row, int cls) { return (int)(int8_t)ESP_G2P_READ_U8(&CX_
 
 /* Which sense? 0 = A, 1 = B. text = whole input, at = the word, s = 1 for an -s form, cue = its cue lists or 0. */
 #define CX_WIN 48
-static int cx_sense(int kind, int bias, int s, const char *cue, const char *text, const char *at) {
+static G2P_ONCE int cx_sense(int kind, int bias, int s, const char *cue, const char *text, const char *at) {
     uint8_t c[CX_WIN + 8];                 /* classes of the words; a clause mark is a K_MARK, so is all behind the last word */
     const char *w[CX_WIN + 8], *p = text;
     int n = 4, me = 0, i, a, b, v, aux = 0, fin = 0, lead, subj = 0, rel;
@@ -143,13 +143,21 @@ static int cx_sense(int kind, int bias, int s, const char *cue, const char *text
     if (kind == CX_DOES) return a == K_THE;                              /* "the does", "two does" */
     if (kind == CX_CAPS) return is_upper(*at) && (at != text || cx_score(2, b) < 3);
     if (kind == CX_READ) {              /* past tense: "she read", "has read", "Have you read it?", "I read it yesterday" */
+#ifdef KT_CHIP
+        if (a == K_X && b >= K_MARK && v <= K_THESE) return 0;           /* "a good read.", not "The sensor read 20 degrees" */
+#else
         if ((a == K_X || a == K_ADJ) && v <= K_THESE) return 0;          /* "a good read", "a quick read for kids" */
+#endif
         if (a == K_HAVE || a == K_IS || (!aux && (v == K_HAVE || (v == K_IS && (a == K_YOU || a == K_WE || a == K_HE))))) return 1;
         if (a == K_HE || a == K_X || a == K_THIS) return !aux;
         if (aux || a <= K_TO || a == K_WILL || a >= K_MARK) return 0;
     }
     if (kind == CX_LEAD && (a == K_IN || a == K_OF || (a == K_AND && p[1] == 's')) && b != K_X) return 1;   /* made of lead */
+#ifdef KT_CHIP
+    if (kind == CX_ADJ && (a == K_IS || a == K_VERY) && b != K_X && b != K_NOUNS && !is_digit(*w[me + 1])) return 1;      /* "I am content to wait" */
+#else
     if (kind == CX_ADJ && (a == K_IS || a == K_VERY) && (b >= K_MARK || b == K_AND || b == K_IN)) return 1;
+#endif
     if (kind == CX_CUE && cue && a < K_MARK) {
         int pm = cx_find(cue, p, 1);
         if (pm == 'P') return 0;

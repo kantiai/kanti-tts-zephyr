@@ -8,10 +8,14 @@ static const char CX_DATES[] ESP_G2P_PROGMEM = "As\xad\xee\xcf\xcdn\xcf" "Bm\x8a
 static const char CX_LABEL[] ESP_G2P_PROGMEM = "A\xd2\x84\xf2" "d\x80pla\x84v\xb3" "a\xe3\x84gr\x87\xa8typ\x80\x88\x9di\x9c\xed\x81\xc4\xae\x82\xe0\x90\x81op\xc7\x9c\x89" "am\x8fpp\x99\xb9\xf8" "ex\xc3" "b\xfah\xf0\xad\xb3i\x82\xfd" "d\x80\xe6\xfa\x95o\x9b\x98\xdf\x9e\xa1t\x80" "do\x92.";
 static const char CX_TITLES[] ESP_G2P_PROGMEM = "dr=do\x9d\xc2mr\xa2i\xa6\x93mrs\xa2\xdb\xcd\x82\xb6" "f=\xb6" "f\xb1s\xc2jr=j\xe6i\xc2sr=\x88ni\xc2vs=\xaa\xcd\x82\xa3" "c=\xa3_c\xa3\x83\x9aok=ok\xb7" "blvd=b\x87\x98v\x8e\x85sgt=s\x83\xf9\xab\x81\xe8" "d=\x97\xe3\x89\x85";
 static const char CX_RATES[] ESP_G2P_PROGMEM = "MHz\xa2" "e\xa1h\xf6z kHz\xe2h\xf6z GHz=gi\xa1h\xf6z Hz=h\xf6z KB\xe2" "by\x89\x82MB\xa2" "e\xa1" "by\x89\x82GB=gi\xa1" "by\x89\x82mph\xa2\x8d\xb1_\xe1_h\xdchrs=h\x87r\x82lb=p\xdalbs=p\xaf" "d\x82";
+#ifdef KT_CHIP                                                            /* and schedule, factor, category, tier, Ferdinand, Wilhelm */
+static const char CX_ROMAN[] ESP_G2P_PROGMEM = "Awa\xa4\xed\x81" "c\xd7pt\x83\x8f\xc8ph\xae\x80\xa6" "ag\x80v\xcau\xd5typ\x80\xb9vi\xfd\x9c" "B\xc4\xae\x82\xf2" "d\x80\x88" "c\xc7\x9ct\xb3l\x80" "b\xc9\xd0\x98\xdf\x9e" "b\xa5\x9e\x8e\xc7" "c\x98\x8fpp\x99\xb9\xf8sc\x99\x80\xf0\xdb\xf7\x80\x88\xbe" "e\x82\x88\xae\x9cl\xb1s\x9c\xe6\xfa\xbdg\xee\x80t\xcbl\xbbymph\x8a\x86m\x8ek\x8fp\xcal\x8cs\xa9" "e\xb5l\x80" "fa\x9d\xc2" "c\xbag\x92\x86\xc7\x93Kh\x99r\x86" "e\x97za\xb0\xec\xa9\x8e\x98\x82\xf9\x92g\x80" "edw\x8e\x85\xbe\xa9\x8e\x85w\xd6" "a\x9bjame\x82l\x87i\x82pau\x9ejoh\x84" "b\x99" "e\xb9\xc8piu\x82\x98\x8cg\x91g\x92\x86\xee" "ba\x84\x90noc\xf1" "c\x98m\xf1" "a\x98x\xab" "d\x93ni\xa9\xca" "a\x82na\xe0\x98\x9c" "f\x91\xb8\xbe" "c\xd0p\xc3\x97\xa8p\xa3\x93\xa0\x8b\x83\x90\x80" "fr\xab\xd1\x82iva\x84m\x8e\x86\xabn\x80vi\x9do\xbe\x9a" "f\x83" "d\x90\xab\x85w\x8dhelm.";
+#else
 static const char CX_ROMAN[] ESP_G2P_PROGMEM = "Aw\x8e \xed\x81\xa9" "apt\x83\x8f\xc8ph\xae\x80\xa6" "ag\x80v\xcau\xd5typ\x80\xb9v\xdbi\x9c" "B\xc4\xae\x82\xf2" "d\x80\x88\x9di\x9ct\xb3l\x80" "b\xc9\xd0\x98\xdf\x9e" "b\xa5\x9e\x8e\xc7\xc4\x80" "app\x99\xb9\xf8sc\x99\x80\xf0\xdb\xf7\xbb\x83ie\x82\x88\xae\x9c\x98ss\x9c\xe6\xfa\xbdg\xee\x80t\xcbl\xbbymph\x8a\x86m\x8ek\x8fp\xcal\x8cKh\x99r\x86" "e\x97za\xb0\xec\xa9\x8e\x98\x82\xf9\x92g\x80" "edw\x8e\x85\xbe\xa9\x8e\x85w\xd6" "a\x9bjame\x82l\x87i\x82pau\x9ejoh\x84" "b\x99" "e\xb9\xc8piu\x82\x98\x8cg\x91g\x92\x86\xee" "ba\x84\x90noc\xf1" "c\x98m\xf1" "a\x98x\xab" "d\x93ni\xa9\xca" "a\x82na\xe0\x98\x9c" "f\x91" "d\x83ic\xd0ph\x8di\xa8p\xa3\x93\xa0\x8b\x83\x90\x80" "f\x96n\xd1\x82iva\x84m\x8e\x86\xabn\x80vi\x9d\x92ia.";
+#endif
 static const char CX_DPREP[] ESP_G2P_PROGMEM = "B\xff\x8e\xda" "Cb\x86\xe6t\x8d f\x95\x9bs\x90\xcc\xb0" "f\x92\x80" "aft\x93" "A\x9c\xe5\xb5\xbb\xc3pp\xbc\xe7\xaas.";
 #ifdef KT_CHIP
-static const char CX_ADDR_SYM[] ESP_G2P_PROGMEM = "&=\xab\x85+=plu\x82@=\xff%=\xe1" "c\xf1";
+static const char CX_ADDR_SYM[] ESP_G2P_PROGMEM = "&=\xab\x85+=plu\x82@=\xff%=\xe1" "c\xf1==equal\x82";
 #else
 static const char CX_DOT_TITLES[] ESP_G2P_PROGMEM = "a\xdf=av\x99u\x80rd=\x95" "a\x85ln=l\xab\x80" "ap\xb6x=ap\xb6xim\xbal\x86\xb8pt=\xb8\xedtm\xf1\xbdg=\xbdg\xee\x80v\xca=v\xcau\xd5max\xa2" "aximu\x9b" "e\xa6=e\xa6\xcb\x97sh\xbc\x91" "f=\x91" "f\x83\x99\xcc" "fl=flo\xc2";
 static const char CX_TLDS[] ESP_G2P_PROGMEM = "A\xe7\x9b\x92\xb4ne\x81" "e\xb5 go\xefi\x8c" "a\xb2" "c\x8cu\xd0u\x82" "eu d\x80" "f\xa4\xa0\x8fu j\xa8" "c\x84i\x84n\x9e\xa9 \xfa" "e\x82" "b\xa4\xb8v\x8fp\xa8s\xb3\x80\xc4\x87\x85\x90" "f\x8cxyz g\xb4t\xefm\xbbh ly.";
@@ -365,7 +369,11 @@ static G2P_NOINLINE int cx_ratio(g2p_out_t *o, const char *text, const char **pp
         if (!d || d > 9) return 0;
         val = parse_uint(q, d); q += d;
         while (d <= 3 && tot <= 6 && *q == ',' && cx_digits(q + 1) == 3) { val = val * 1000 + parse_uint(q + 1, 3); q += 4; tot += 3; clk = 0; }
+#ifdef KT_CHIP
+        if (cnt && (d != 2 || val > 59)) clk = 0;                         /* 45:30 or 105:20 on a timer is not a ratio */
+#else
         if (d > 2 || (cnt && d != 2) || val > (cnt ? 59 : 23)) clk = 0;
+#endif
         v[cnt] = val;
         if (*q != ':' || !is_digit(q[1])) { cnt++; break; }
         if (cnt < 2) q++;
@@ -557,7 +565,11 @@ static G2P_NOINLINE int cx_norm(g2p_out_t *o, const char *text, const char **pp)
         }
         if ((num = cx_dash(p)) != 0 && s[-(s > text)] != '-' && (uint8_t)s[-(s > text)] != 0x93 && !is_alpha(s[-(s > text)])) {
             int b = cx_digits(p + num);
-            if (b && (b == i || (i <= 3 && b <= 3) || (i == 3 && b == 4)) && b < 5 && p[num + b] != '-' && !is_alpha(p[num + b])) { emit_word(o, "to"); *pp = p + num; return 1; }
+            if (b && (b == i || (i <= 3 && b <= 3) || (i == 3 && b == 4)) && b < 5 && p[num + b] != '-'
+#ifndef KT_CHIP
+                && !is_alpha(p[num + b])                                 /* chips: 10-20kg is a range too */
+#endif
+                ) { emit_word(o, "to"); *pp = p + num; return 1; }
         }
         num = 1;
 #ifndef KT_CHIP
@@ -570,6 +582,10 @@ static G2P_NOINLINE int cx_norm(g2p_out_t *o, const char *text, const char **pp)
                     cx_emit_frac(o, fn, fd, 0, 0); *pp = p + 1 + dl; return 1;
                 }
             }
+        }
+#else
+        if (*p == '/' && i == 1 && (unsigned)(p[1] - '2') < 3u && (unsigned)(p[2] - '/') > 10u && s[-(s > text)] != '/') {      /* 1/2, 2/3, 3/4; not 1/2/3 */
+            cx_say(o, "2=half 3=\x8bir\x85" "4=qu\x8et\x93 ", p + 1, 1, *s != '1'); *pp = p + 2; return 1;
         }
 #endif
         if (p == q && *p == 's' && n == 1) {
@@ -649,6 +665,12 @@ static G2P_NOINLINE int cx_norm(g2p_out_t *o, const char *text, const char **pp)
         const char *d = q + (*q == '.');
         while (*d == ' ') d++;
         if (is_digit(*d)) { emit_word(o, i == 'A' ? "number" : "extension"); *pp = q + (*q == '.'); return 1; }
+    }
+#else
+    if (n <= 3 && cx_inside(q) && (i = cx_find("An\x8c" "Bext.", p, 0)) != 0) {       /* No. 5, ext 204; not "no. 3 tries left" */
+        const char *d = q;
+        while (*d == '.' || *d == ' ') d++;
+        if (d - q < 3 && is_digit(*d) && (i == 'B' || (*q == '.' && *p == 'N' && p[1] == 'o'))) { emit_word(o, i == 'A' ? "number" : "extension"); *pp = d; return 1; }
     }
 #endif
     if (n == 1 && (*q != '\'' || !word_letter(q + 1))) {
